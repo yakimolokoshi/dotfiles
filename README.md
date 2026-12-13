@@ -41,6 +41,27 @@ tmux source-file ~/.tmux.conf              # 動作中の tmux に反映
 - `C-h` `C-l` `C-r` は、下のキー操作と重なるので避ける
 - 両方が同じ prefix のままでも、2回押すと SSH 先の tmux に届く
 
+## tmux の色を端末ごとに変える
+
+変えたい色だけを `~/.tmux.conf.local` に書き、再読み込みする。例えば強調色を緑にする場合:
+
+```sh
+echo 'set -g @color_accent "#9ece6a"' >> ~/.tmux.conf.local
+tmux source-file ~/.tmux.conf
+```
+
+| 変数 | 使う場所 | 初期値 |
+|---|---|---|
+| `@color_accent` | 選択中のタブ、セッション名、選択中のペインの枠 | `#7aa2f7`（青） |
+| `@color_bg` | ステータスバーの背景 | `#1f2335` |
+| `@color_fg` | ステータスバーの文字 | `#a9b1d6` |
+| `@color_border` | 選択していないペインの枠 | `#3b4261` |
+| `@color_prefix` | `PREFIX` の表示 | `#e0af68`（黄） |
+
+- 強調色の例: 緑 `#9ece6a`、橙 `#ff9e64`、紫 `#bb9af7`、赤 `#f7768e`、水色 `#7dcfff`
+- 初期値に戻すときは、その行を消して再読み込みする
+- 全端末の初期値を変えるときは、`tmux.conf` の `@color_` の行を書き換える
+
 ## tmux のキー操作（prefix の初期値は Ctrl+s）
 
 | キー | 動作 |
