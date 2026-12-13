@@ -102,9 +102,11 @@ tmux source-file ~/.tmux.conf
 
 ## 起動・停止
 
-- 起動: `tmux`、離れる: prefix + `d`、戻る: `tmux attach`
+- 起動: `tmux`、離れる: prefix + `d`、戻る: `tmux attach -d`
 - 停止: `tmux kill-server`（全セッションが終了する。先に prefix + `S` で保存する）
 - WSL では、端末を開くと動作中の tmux に自動で接続する
+  - 他の端末の接続は切り離す（表示幅を、最後に開いた端末に合わせるため）。中のプログラムは動き続ける
+  - 切り離された端末で戻るには `tmux attach -d`。同時に表示したいときは `-d` を付けない（幅は一番小さい端末に合う）
 
 ## 元に戻す
 

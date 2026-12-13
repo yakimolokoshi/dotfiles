@@ -20,6 +20,7 @@ case "$PROMPT_COMMAND" in
 esac
 
 # 端末を開いたら、動作中の tmux に接続する
+# -d: 他の端末の接続を切り離し、表示幅をこの端末に合わせる
 if [ -t 0 ] && [ -z "$TMUX" ] && [ "$SHLVL" -le 2 ]; then
-  tmux attach
+  tmux attach -d
 fi
