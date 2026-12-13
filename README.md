@@ -26,9 +26,22 @@ git clone https://github.com/yakimolokoshi/dotfiles.git ~/dotfiles
 - `tmux.conf`: tmux の設定（`~/.tmux.conf` のリンク先）
 - `install.sh`: 導入
 
-その端末だけの設定や、公開できない値は `~/.bashrc.local` に書く（あれば読み込む）。
+その端末だけの設定や、公開できない値は `~/.bashrc.local` と `~/.tmux.conf.local` に書く（あれば読み込む）。
 
-## tmux のキー操作（prefix は Ctrl+s）
+## tmux の prefix を端末ごとに変える
+
+SSH 先の tmux と区別したいときは、片方だけ変える。例えば `Ctrl+a` にする場合:
+
+```sh
+echo 'set -g prefix C-a' >> ~/.tmux.conf.local
+tmux source-file ~/.tmux.conf              # 動作中の tmux に反映
+```
+
+- 戻すときは、その行を消して再読み込みする
+- `C-h` `C-l` `C-r` は、下のキー操作と重なるので避ける
+- 両方が同じ prefix のままでも、2回押すと SSH 先の tmux に届く
+
+## tmux のキー操作（prefix の初期値は Ctrl+s）
 
 | キー | 動作 |
 |---|---|
