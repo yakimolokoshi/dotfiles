@@ -28,6 +28,25 @@ git clone https://github.com/yakimolokoshi/dotfiles.git ~/dotfiles
 
 その端末だけの設定や、公開できない値は `~/.bashrc.local` と `~/.tmux.conf.local` に書く（あれば読み込む）。
 
+## プロンプトの色を端末ごとに変える
+
+変えたい色だけを `~/.bashrc.local` に書く。例えばホスト名を緑にする場合:
+
+```sh
+echo "PS1_COLOR_HOST='32'" >> ~/.bashrc.local
+source ~/.bashrc
+```
+
+| 変数 | 使う場所 | 初期値 |
+|---|---|---|
+| `PS1_COLOR_HOST` | ホスト名 | `36`（水色） |
+| `PS1_COLOR_PATH` | パス | `0`（標準） |
+| `PS1_COLOR_BRANCH` | Git のブランチ | `31`（赤） |
+
+- 値: `31` 赤、`32` 緑、`33` 黄、`34` 青、`35` 紫、`36` 水色、`37` 白。`1;32` のように `1;` を付けると太字
+- 試すだけなら、`PS1_COLOR_HOST=35` のように打つと、その端末ですぐ変わる
+- 色の一覧は `color_sample` で見られる
+
 ## tmux の prefix を端末ごとに変える
 
 SSH 先の tmux と区別したいときは、片方だけ変える。例えば `Ctrl+a` にする場合:
